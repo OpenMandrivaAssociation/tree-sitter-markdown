@@ -6,13 +6,14 @@
 %define     devname %mklibname tree-sitter-markdown 
 
 Name:       %{libname} 
-Version:    0.3.2 
+Version:    0.5.4 
 Release:    1
 SOURCE0:    https://github.com/tree-sitter-grammars/tree-sitter-markdown/archive/v%{version}.tar.gz
 Summary:    Tree-sitter MARKDOWN parser library   
 URL:        https://github.com/tree-sitter-grammars/tree-sitter-markdown
 License:    MIT 
 Group:      System/Libraries/C_C++
+BuildRequires:	make
 
 Provides:   %{libname} = %{EVRD}
 
@@ -20,6 +21,7 @@ Provides:   %{libname} = %{EVRD}
 Tree-sitter MARKDOWN parser library
 
 # ───────────────────────────────────────────────────────────────────────────── #
+
 %package    static 
 
 Summary:    Tree-sitter MARKDOWN parser static library 
@@ -74,6 +76,7 @@ libs=$(ls "%{buildroot}%{_libdir}" | \
 # Create symlink in tree_sitter directory to be used by Neovim  
 for lib in $libs; do
     shortname=$(echo "$lib" | sed "s/libtree-sitter-\(%{tslanguage}[^.]*\).*$/\1/")
+    shortname=$(echo "$shortname" | tr '-' '_')
     ln -s -r "%{buildroot}%{_libdir}/${lib}" \
         "%{buildroot}%{_libdir}/tree_sitter/${shortname}.so"
 done
@@ -87,6 +90,7 @@ done
 %{_libdir}/tree_sitter/*.so
 %license  LICENSE*
 %doc README*
+%{_datadir}/tree-sitter/queries/tree-sitter*/
 
 # ───────────────────────────────────────────────────────────────────────────── #
 
